@@ -1,0 +1,465 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Un agradecimiento para Daniela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fondo: #F8F6F9; 
+  --lavanda: #7B6BA8;
+  --lavanda-suave: #B8A9D9;
+  --lavanda-claro: #D9CFEC;
+  --lavanda-palido: #EDE7F5;
+  --azul-polvo: #8BA5C9;
+  --azul-claro: #C9D6E8;
+  --crema: #FBF8F3;
+  --dorado: #C9A961;
+  --dorado-suave: #E0C989;
+  --texto: #2E2A38;
+  --texto-suave: #5E5A6B;
+  --sombra: rgba(123, 107, 168, 0.10);
+  --sombra-fuerte: rgba(123, 107, 168, 0.20);
+  --font-titulos: 'Cormorant Garamond', serif;
+  --font-cuerpo: 'Jost', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { overflow-x: hidden; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fondo);
+  font-family: var(--font-cuerpo);
+  padding: 2rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Fondos decorativos suaves */
+body::before {
+  content: '';
+  position: fixed;
+  top: -10%;
+  left: -5%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, var(--lavanda-claro) 0%, transparent 70%);
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -10%;
+  right: -5%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--azul-claro) 0%, transparent 70%);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+}
+
+.card {
+  max-width: 750px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px var(--sombra);
+  text-align: center;
+  position: relative;
+  transition: box-shadow 0.6s ease, transform 0.6s ease;
+  z-index: 1;
+  overflow: hidden;
+  border: 1px solid rgba(123, 107, 168, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  box-shadow: 0 30px 80px var(--sombra-fuerte);
+  transform: translateY(-4px);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(to right, var(--lavanda-claro), var(--dorado-suave), var(--azul-claro));
+  z-index: 2;
+}
+
+/* --- SECCIÓN DE LA FOTO CUADRADA Y GRANDE --- */
+.foto-wrapper {
+  padding: 3rem 3rem 0 3rem;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.foto-marco {
+  width: 280px; 
+  height: 280px; 
+  border-radius: 16px; 
+  padding: 8px;
+  background: linear-gradient(135deg, var(--dorado), var(--lavanda-suave));
+  box-shadow: 0 12px 30px rgba(123, 107, 168, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.foto-marco:hover {
+  transform: scale(1.02) translateY(-5px);
+  box-shadow: 0 20px 40px rgba(123, 107, 168, 0.35);
+}
+
+.foto-interior {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px; 
+  overflow: hidden;
+  background: #fff;
+  border: 4px solid #ffffff;
+}
+
+.foto-interior img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.foto-marco:hover .foto-interior img {
+  transform: scale(1.05);
+}
+/* -------------------------------- */
+
+.contenido {
+  padding: 2.5rem 3.5rem 3.5rem 3.5rem;
+  position: relative;
+  z-index: 1;
+  flex-grow: 1;
+}
+
+.encabezado {
+  margin-bottom: 2.5rem;
+}
+
+.encabezado .nombres {
+  font-family: var(--font-titulos);
+  font-size: 2.6rem;
+  font-weight: 500;
+  color: var(--lavanda);
+  letter-spacing: 1px;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.encabezado .subtitulo {
+  font-family: var(--font-cuerpo);
+  font-size: 0.85rem;
+  font-weight: 300;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  opacity: 0.8;
+}
+
+.divisor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.divisor .linea-deco {
+  height: 1px;
+  width: 60px;
+  background: linear-gradient(to right, transparent, var(--lavanda-suave));
+}
+
+.divisor .linea-deco:last-child {
+  background: linear-gradient(to left, transparent, var(--lavanda-suave));
+}
+
+.divisor .corazon {
+  color: var(--dorado);
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.dedicatoria {
+  font-size: 1.15rem;
+  line-height: 2.1;
+  color: var(--texto-suave);
+  font-weight: 300;
+  text-align: center;
+}
+
+.dedicatoria p {
+  margin-bottom: 1.5rem;
+}
+
+.dedicatoria p:first-child::first-letter {
+  font-family: var(--font-titulos);
+  font-size: 3rem;
+  color: var(--lavanda);
+  float: left;
+  line-height: 1;
+  margin-right: 8px;
+  margin-top: 4px;
+}
+
+.firma {
+  margin-top: 2.5rem;
+  font-family: var(--font-titulos);
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--lavanda);
+  text-align: center;
+}
+
+.cita {
+  margin-top: 3rem;
+  padding: 2.5rem 2rem;
+  background: linear-gradient(135deg, var(--lavanda-palido) 0%, var(--crema) 100%);
+  border-radius: 16px;
+  position: relative;
+  border: 1px solid rgba(123, 107, 168, 0.1);
+}
+
+.cita p {
+  font-family: var(--font-titulos);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--lavanda);
+  line-height: 1.8;
+  margin: 0;
+  font-weight: 500;
+}
+
+.cita .referencia {
+  display: block;
+  font-family: var(--font-cuerpo);
+  font-size: 0.85rem;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--dorado);
+  margin-top: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.cita::before {
+  content: '❦';
+  position: absolute;
+  top: -0.9rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  padding: 0 0.8rem;
+  color: var(--dorado);
+  font-size: 1.2rem;
+}
+
+/* --- BOTÓN BARRA INFERIOR (ABRAZO FRATERNAL) --- */
+.fecha-seccion {
+  padding: 1.5rem 3rem;
+  background: linear-gradient(135deg, var(--lavanda) 0%, #6B5B98 100%);
+  color: #ffffff;
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+  width: 100%;
+  font-family: var(--font-cuerpo);
+  display: block;
+}
+
+.fecha-seccion:hover {
+  background: linear-gradient(135deg, #6B5B98 0%, var(--lavanda) 100%);
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.fecha-seccion:active {
+  background: linear-gradient(135deg, #5D4D88 0%, #6B5B98 100%);
+}
+
+.fecha-detalle {
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 400; /* Un poco más grueso para que se note que es botón */
+  color: var(--lavanda-claro);
+  opacity: 0.95;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.fecha-detalle span {
+  font-size: 1.2rem; /* Para que el emoji se vea más grande */
+}
+
+/* Animación de corazones */
+.corazon-volador {
+  position: fixed;
+  pointer-events: none;
+  font-size: 2rem;
+  animation: flotar 2s ease-out forwards;
+  z-index: 9999;
+}
+
+@keyframes flotar {
+  0% { transform: translateY(0) scale(0.5); opacity: 1; }
+  100% { transform: translateY(-150px) scale(1.5); opacity: 0; }
+}
+
+@media (max-width: 700px) {
+  body { padding: 1rem; }
+  .foto-wrapper { padding: 2rem 2rem 0 2rem; }
+  .foto-marco { width: 220px; height: 220px; }
+  .contenido { padding: 2rem 2rem 2.5rem 2rem; }
+  .encabezado .nombres { font-size: 2.2rem; }
+  .dedicatoria { font-size: 1.05rem; line-height: 2; }
+  .dedicatoria p:first-child::first-letter { font-size: 2.5rem; }
+  .cita p { font-size: 1.15rem; }
+  .fecha-seccion { padding: 1.2rem 1.5rem; }
+}
+
+@media (max-width: 450px) {
+  .foto-wrapper { padding: 1.5rem 1.5rem 0 1.5rem; }
+  .foto-marco { width: 180px; height: 180px; }
+  .contenido { padding: 1.5rem 1.5rem 2rem 1.5rem; }
+  .encabezado .nombres { font-size: 1.9rem; }
+  .encabezado .subtitulo { font-size: 0.75rem; letter-spacing: 3px; }
+  .dedicatoria { font-size: 1rem; line-height: 1.9; text-align: left; }
+  .dedicatoria p:first-child { text-align: center; }
+  .dedicatoria p:first-child::first-letter { float: none; margin: 0; font-size: inherit; font-family: inherit; color: inherit; }
+  .cita { padding: 2rem 1.2rem; margin-top: 2rem; }
+  .cita p { font-size: 1.05rem; }
+  .fecha-detalle { font-size: 0.75rem; letter-spacing: 2px; }
+  .fecha-detalle span { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  
+  <!-- FOTO DEL PERRITO (CUADRADA Y GRANDE) -->
+  <div class="foto-wrapper">
+    <div class="foto-marco">
+      <div class="foto-interior">
+        <!-- REEMPLAZA "perrito.jpg" POR EL NOMBRE DE TU IMAGEN -->
+        <img src="perrito.jpg" alt="El perrito de la tarjeta">
+      </div>
+    </div>
+  </div>
+
+  <div class="contenido">
+    
+    <div class="encabezado">
+      <div class="nombres">Para Daniela</div>
+      <div class="subtitulo">Con cariño y gratitud</div>
+    </div>
+
+    <div class="divisor">
+      <div class="linea-deco"></div>
+      <div class="corazon">❦</div>
+      <div class="linea-deco"></div>
+    </div>
+
+    <div class="dedicatoria">
+      <p>Querida Daniela, hay regalos que no se miden por su tamaño, sino por el amor con el que se entregan. Tu tarjetita y tus palabras fueron exactamente eso para mí: un abrazo de Jehová en el momento perfecto.</p>
+
+      <p>Al verte a ti y a tu esposo, con esa humildad tan genuina y ese deseo sincero de servir, entendí que lo que realmente marca la diferencia es un corazón dispuesto. Su sencillez nos enseñó muchísimo, y su forma de animarnos hizo que sintiéramos el cariño de nuestro Dios de una manera muy real.</p>
+
+      <p>Gracias por ser esa fuente de estímulo, por predicar con dulzura y por dejar una huella tan bonita en nuestra congregación. Que Jehová los siga bendiciendo y cuidando en cada paso de su camino.</p>
+    </div>
+
+    <div class="firma">
+      Con mucho cariño,<br>
+      Alguien que te admira mucho ♥
+    </div>
+
+    <div class="cita">
+      <p>"Así que sigan animándose unos a otros y edificándose unos a otros, como ya lo están haciendo."</p>
+      <span class="referencia">1 Tesalonicenses 5:11</span>
+    </div>
+
+  </div>
+
+  <!-- BOTÓN BARRA INFERIOR -->
+  <button class="fecha-seccion" id="btnAbrazo">
+    <div class="fecha-detalle">
+      Un abrazo fraternal <span>🤗</span>
+    </div>
+  </button>
+
+</div>
+
+<!-- JAVASCRIPT PARA LA LLUVIA DE CORAZONES -->
+<script>
+  const btnAbrazo = document.getElementById('btnAbrazo');
+
+  btnAbrazo.addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    for (let i = 0; i < 15; i++) {
+      setTimeout(() => {
+        crearCorazon();
+      }, i * 50); 
+    }
+  });
+
+  function crearCorazon() {
+    const corazon = document.createElement('div');
+    corazon.classList.add('corazon-volador');
+    
+    const emojis = ['💜', '💖', '🤍', '✨', '💐'];
+    corazon.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+    
+    // Hacemos que salgan desde la parte inferior de la pantalla
+    const x = Math.random() * window.innerWidth;
+    const y = window.innerHeight - 50; // Cerca del borde inferior
+    
+    corazon.style.left = x + 'px';
+    corazon.style.top = y + 'px';
+    
+    const size = Math.random() * 1.5 + 1;
+    corazon.style.fontSize = size + 'rem';
+    
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+      corazon.remove();
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>
